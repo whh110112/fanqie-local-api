@@ -1,0 +1,24 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      openfanqie:
+        specifier: ^0.1.0
+        version: 0.1.0
+
+packages:
+
+  openfanqie@0.1.0:
+    resolution: {integrity: sha512-JXqCIphXmQduV56hq/yqWBeWsRbD91inYj2HwDrETMHFLt+6NfGzYErYfX1kGQXqpVfkEpGrcUCj0KZxdp+0fg==}
+    engines: {node: '>=18'}
+    hasBin: true
+
+snapshots:
+
+  openfanqie@0.1.0: {}

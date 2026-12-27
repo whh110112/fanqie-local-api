@@ -1,0 +1,44 @@
+[
+  {
+    "bookSourceGroup": "番茄,API",
+    "bookSourceName": "番茄小说 API v5.2（本地正文修复）",
+    "bookSourceType": 0,
+    "bookSourceUrl": "http://127.0.0.1:5000",
+    "bookSourceComment": "2026-12-27 正文改为本机/局域网 fanqie-local-api：openfanqie 匿名设备直连番茄 App 接口并本地解密。先在电脑运行 fanqie-local-api；手机阅读请把 127.0.0.1 换成电脑局域网 IP，并让书源与该地址一致。搜索与目录仍走原来的官方接口。",
+    "enabled": true,
+    "enabledCookieJar": false,
+    "enabledExplore": false,
+    "header": "{\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36\",\"Accept\":\"application/json,text/plain,*/*\",\"Accept-Encoding\":\"identity\"}",
+    "lastUpdateTime": 1793377200000,
+    "respondTime": 180000,
+    "searchUrl": "https://novel.snssdk.com/api/novel/channel/homepage/search/search/v1/?aid=1967&offset={{(page-1)*10}}&q={{key}}",
+    "ruleSearch": {
+      "bookList": "$.data.ret_data[?(@.genre == '0')]",
+      "name": "$.title",
+      "author": "$.author",
+      "intro": "$.abstract",
+      "kind": "$.category",
+      "coverUrl": "$.thumb_url",
+      "bookUrl": "$.book_id##^([0-9]+).*$##https://fanqienovel.com/page/$1"
+    },
+    "ruleBookInfo": {
+      "name": ".page-header-info h1@text",
+      "author": ".author-name-text@text",
+      "intro": ".page-abstract-content@text",
+      "kind": ".info-label@text",
+      "coverUrl": ".book-cover-img@src",
+      "wordCount": ".info-count-word@text",
+      "tocUrl": "<js>String(baseUrl).replace('https://fanqienovel.com/page/', 'https://fanqienovel.com/api/reader/directory/detail?bookId=')</js>"
+    },
+    "ruleToc": {
+      "chapterList": "$.data.chapterListWithVolume.*.*",
+      "chapterName": "$.title",
+      "chapterUrl": "$.itemId'http://127.0.0.1:5000/fanqie/api/content?item_id=' + result + '&book_id=' + String(baseUrl).match(/[?&]bookId=(\\d+)/)[1]",
+      "isPay": "$.needPay"
+    },
+    "ruleContent": {
+      "content": "$.data.content"
+    },
+    "weight": 0
+  }
+]

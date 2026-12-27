@@ -1,0 +1,13 @@
+{
+  "name": "fanqie-local-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local Fanqie novel content API compatible with Legado book sources, backed by openfanqie.",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "openfanqie": "^0.1.0"
+  }
+}

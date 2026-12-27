@@ -1,0 +1,6 @@
+node_modules/
+data/
+.pnpm-store/
+book-source.lan.json
+.env
+*.log
